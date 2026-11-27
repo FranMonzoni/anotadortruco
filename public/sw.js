@@ -1,4 +1,4 @@
-const CACHE_NAME = 'truco-anotador-v1';
+const CACHE_NAME = 'anotador-v2';
 const ASSETS = [
   '/',
   '/index.html',

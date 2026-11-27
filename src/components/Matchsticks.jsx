@@ -1,4 +1,4 @@
-const MatchBox = ({ count, activeAnimation }) => {
+export const MatchBox = ({ count, activeAnimation, green = false }) => {
   // Classic tally mark layout: square box with diagonal
   const matches = [
     { id: 1, className: 'match vertical match-1' },
@@ -9,7 +9,7 @@ const MatchBox = ({ count, activeAnimation }) => {
   ];
 
   return (
-    <div className={`matchstick-box ${activeAnimation ? 'animate-add' : ''}`}>
+    <div className={`matchstick-box ${green ? 'green-tip' : ''} ${activeAnimation ? 'animate-add' : ''}`}>
       {matches.map((match, idx) => {
         const isActive = count > idx;
         if (!isActive) return null;
