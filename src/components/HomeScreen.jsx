@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { readStored } from '../hooks/usePersistentState';
 import InstallGuide from './InstallGuide';
+import { ChinchonIcon, EscobaIcon } from './GameIcons';
 
 function hasGameInProgress(game) {
   if (game === 'truco') {
@@ -29,13 +30,21 @@ const GAMES = [
     id: 'chinchon',
     name: 'Chinchón',
     detail: '2 a 4 jugadores · suma libre y −10',
-    icon: <div className="game-card-glyph" aria-hidden="true">−10</div>,
+    icon: (
+      <div className="game-card-glyph" aria-hidden="true">
+        <ChinchonIcon />
+      </div>
+    ),
   },
   {
     id: 'escoba',
     name: 'Escoba',
     detail: 'Escobas, velo, cartas, oro y setenta',
-    icon: <div className="game-card-glyph" aria-hidden="true">15</div>,
+    icon: (
+      <div className="game-card-glyph" aria-hidden="true">
+        <EscobaIcon />
+      </div>
+    ),
   },
 ];
 

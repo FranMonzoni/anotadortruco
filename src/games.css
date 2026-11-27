@@ -981,3 +981,9 @@
   letter-spacing: 1px;
   white-space: nowrap;
 }
+
+.game-card-svg {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
