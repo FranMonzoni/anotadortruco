@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { readStored } from '../hooks/usePersistentState';
+import InstallGuide from './InstallGuide';
 
 function hasGameInProgress(game) {
   if (game === 'truco') {
@@ -38,10 +40,22 @@ const GAMES = [
 ];
 
 export default function HomeScreen({ onSelect }) {
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
   return (
     <div className="app-container">
       <header className="app-header">
-        <h1 className="app-title">Anotador</h1>
+        <div className="header-side" />
+        <h1 className="app-title">Fosforitos</h1>
+        <div className="header-side right">
+          <button
+            className="btn-icon"
+            onClick={() => setIsGuideOpen(true)}
+            title="Usar como app"
+          >
+            ☰
+          </button>
+        </div>
       </header>
 
       <main className="home-screen">
@@ -68,6 +82,8 @@ export default function HomeScreen({ onSelect }) {
           ))}
         </div>
       </main>
+
+      <InstallGuide open={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
     </div>
   );
 }

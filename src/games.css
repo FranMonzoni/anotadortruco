@@ -3,6 +3,49 @@
    (misma estética madera / tiza / dorado del Truco)
    ================================================ */
 
+/* ---------- Zona segura (isla dinámica, notch, barra de gestos) ----------
+   En el navegador valen 0; instalada como app, iOS/Android informan cuánto
+   ocupa el hardware y el sistema para que no tape el contenido. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+.app-container {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.app-header {
+  padding-top: calc(12px + var(--safe-top));
+}
+
+.app-footer {
+  padding-bottom: calc(12px + var(--safe-bottom));
+}
+
+@media (max-width: 400px) {
+  .app-header {
+    padding-top: calc(10px + var(--safe-top));
+  }
+
+  .app-footer {
+    padding-bottom: calc(10px + var(--safe-bottom));
+  }
+}
+
+.settings-drawer {
+  padding-top: calc(30px + var(--safe-top));
+  padding-bottom: calc(30px + var(--safe-bottom));
+}
+
+.modal-overlay {
+  padding-top: calc(24px + var(--safe-top));
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+
 /* ---------- Header compartido ---------- */
 .header-side {
   display: flex;
@@ -39,7 +82,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 20px 40px;
+  padding: 24px 20px calc(40px + var(--safe-bottom));
   gap: 20px;
   overflow-y: auto;
 }
@@ -180,7 +223,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 24px 32px;
+  padding: 24px 24px calc(32px + var(--safe-bottom));
   overflow-y: auto;
 }
 
@@ -662,7 +705,7 @@
   gap: 18px;
   max-width: 420px;
   margin: 0 auto;
-  padding: 24px 20px 32px;
+  padding: calc(24px + var(--safe-top)) 20px calc(32px + var(--safe-bottom));
 }
 
 .hand-title {
@@ -837,4 +880,104 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* ---------- Guía "Usar como app" ---------- */
+.install-drawer {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.install-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin: auto 0;
+}
+
+.install-inner .settings-title {
+  margin-bottom: 14px;
+}
+
+.install-intro,
+.install-done {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--color-chalk);
+  margin-bottom: 20px;
+}
+
+.install-done {
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.install-tabs {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.install-now {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.install-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.install-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(252, 250, 242, 0.2);
+  border-radius: 10px;
+  background: rgba(252, 250, 242, 0.03);
+}
+
+.install-step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #120b08;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px var(--color-gold-glow);
+}
+
+.install-step-text {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-chalk);
+}
+
+.install-step-text b {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.install-inline-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: var(--color-gold);
+}
+
+.install-dots {
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
